@@ -1,8 +1,9 @@
 import placeApple from "./modules/placeApple.js";
 import gameOver from "./modules/gameOver.js";
-import renderBoard from "./modules/renderBoard.js";
+import renderBoard from "./modules/renderBoard.js?v=39";
 import randomTiles from "./modules/randomTiles.js";
 import levelClear from "./modules/levelClear.js";
+import avgScore from "./modules/avgScore.js";
 
 const button = document.getElementById("button");
 const board = document.getElementById("board");
@@ -30,6 +31,9 @@ let interval;
 
 let levelClearPoints = 10;
 let totalPoints = 30;
+let levelPoints = 0;
+let averageArray = [];
+let average;
 
 let level = 1;
 
@@ -86,6 +90,7 @@ renderBoard({
   levelClearPoints,
   totalPoints,
   luck,
+  average,
 });
 
 button.addEventListener("click", () => {
@@ -142,6 +147,8 @@ button.addEventListener("click", () => {
         levelClearPoints,
         totalPoints,
         luck,
+        level,
+        average,
       });
 
       const isLevelClear = tileArray.every((tile) => {
@@ -155,17 +162,23 @@ button.addEventListener("click", () => {
             const result = levelClear({
               levelClearPoints,
               totalPoints,
+              boardSize,
+              currentPosition,
               startPosition,
-              snakeStartLength,
               resetBoard,
+              snakeStartLength,
               borderPositions,
               bodyPositions,
               level,
+              levelPoints,
+              averageArray,
+              average,
             });
 
             tileArray = result.tileArray;
             level = result.level;
             totalPoints = result.totalPoints;
+            average = result.average;
           });
         });
 
@@ -180,20 +193,26 @@ button.addEventListener("click", () => {
 document.addEventListener("keydown", (event) => {
   if (gameStarted === true) {
     if (event.key === "p") {
-      const result = levelClear({
+      const levelResult = levelClear({
         levelClearPoints,
         totalPoints,
+        boardSize,
+        currentPosition,
         startPosition,
-        snakeStartLength,
         resetBoard,
+        snakeStartLength,
         borderPositions,
         bodyPositions,
         level,
+        levelPoints,
+        averageArray,
+        average,
       });
+      tileArray = levelResult.tileArray;
+      level = levelResult.level;
+      totalPoints = levelResult.totalPoints;
+      average = levelResult.average;
 
-      tileArray = result.tileArray;
-      level = result.level;
-      totalPoints = result.totalPoints;
       clearInterval(interval);
     }
     if (event.key === "w") {

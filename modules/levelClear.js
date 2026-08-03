@@ -1,4 +1,5 @@
 import randomTiles from "./randomTiles.js";
+import avgScore from "./avgScore.js";
 
 export default function levelClear({
   levelClearPoints,
@@ -12,9 +13,31 @@ export default function levelClear({
   borderPositions,
   bodyPositions,
   level,
+  levelPoints,
+  averageArray,
+  average,
 }) {
+  levelPoints = totalPoints;
   totalPoints = totalPoints + levelClearPoints;
-  alert(`You did it! Here is your score: ${totalPoints}`);
+
+  const levelClearCard = document.createElement("div");
+  levelClearCard.className = "gameCard";
+  document.body.appendChild(levelClearCard);
+
+  levelClearCard.innerHTML = `
+  Level ${level} cleared! <br>
+  Current balance: $${levelPoints}`;
+
+  averageArray.push(levelPoints);
+  const result = avgScore({
+    totalPoints,
+    level,
+    levelPoints,
+    average,
+    averageArray,
+  });
+
+  average = result.average;
 
   level++;
 
@@ -26,5 +49,7 @@ export default function levelClear({
     tileArray: randomTiles({ borderPositions, bodyPositions, level }),
     level: level,
     totalPoints,
+    levelPoints,
+    average,
   };
 }

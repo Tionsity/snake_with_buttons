@@ -68,6 +68,26 @@ app.get("/api/scores", async (req, res) => {
   }
 });
 
+app.get("/api/rankings", async (req, res) => {
+  try {
+    const scores = await Score.find()
+      .select("level average -_id")
+      .sort({ level: -1, average: -1 })
+      .lean();
+
+    const rankings = scores.map((score) => [score.level, score.average]);
+
+    res.json(rankings);
+  } catch (error) {
+    console.error("Could not fetch rankings:", error);
+
+    res.status(500).json({
+      success: false,
+      message: "Could not fetch rankings",
+    });
+  }
+});
+
 app.post("/api/highscore", async (req, res) => {
   try {
     const { email, name, link, scoreId } = req.body;

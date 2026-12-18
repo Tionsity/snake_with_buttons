@@ -3,15 +3,93 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <link rel="icon" type="image/svg" href="/images/favicon.svg" />
+    <title>Snake With Buttons - by Tionsity</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <h1>Testspelet är här!</h1>
-    <button id="button">Click here to start game!</button>
-    <br />
-    <p id="score"></p>
-    <div id="board"></div>
+    <header>
+      <a class="headerLink" href="https://www.tionsity.dev">
+        <img src="/images/logo.svg" alt="Tionsity logo" />
+      </a>
+      <details class="howToPlay">
+        <summary>How do I play?</summary>
+
+        <div class="howToPlayCard">
+          <h3>How to play</h3>
+
+          <p>
+            In this version of Snake, you eat apples to grow but you also need
+            to press down all the buttons on the board simultaneously to move to
+            the next level.
+          </p>
+
+          <p>Nothing in life is free, though...</p>
+
+          <p>
+            Your final score consists of the level you reached and your average
+            account balance at the end of each completed level.
+          </p>
+
+          <p>P.S. A physical keyboard is required to play this game.</p>
+        </div>
+      </details>
+    </header>
+    <div class="wrapper">
+      <h1>Snake With Buttons!</h1>
+      <div class="gameArea">
+        <div id="topScore"></div>
+        <div class="boardArea">
+          <div class="gameStats">
+            <p id="score"></p>
+            <p id="bestScore"></p>
+          </div>
+          <div class="boardScreen">
+            <div id="board"></div>
+
+            <div id="startScreen">
+              <img
+                src="./images/snake_start_screen.svg"
+                alt="Snake With Buttons" />
+              <button id="button">START GAME</button>
+            </div>
+          </div>
+        </div>
+        <div class="controlChange">
+          <h3>Control scheme</h3>
+
+          <div class="keyboard">
+            <div class="keyboardKey keyUp">
+              <span id="keyUp">W</span>
+            </div>
+
+            <div class="keyboardKey keyLeft">
+              <span id="keyLeft">A</span>
+            </div>
+
+            <div class="keyboardKey keyDown">
+              <span id="keyDown">S</span>
+            </div>
+
+            <div class="keyboardKey keyRight">
+              <span id="keyRight">D</span>
+            </div>
+          </div>
+
+          <label class="controlSwitcher">
+            <span id="wasdLabel">WASD</span>
+
+            <input
+              type="checkbox"
+              id="controlSwitch"
+              aria-label="Use arrow keys"
+              role="switch" />
+
+            <span id="arrowsLabel">Arrow keys</span>
+          </label>
+        </div>
+      </div>
+    </div>
     <script type="module" src="script.js"></script>
   </body>
 </html>

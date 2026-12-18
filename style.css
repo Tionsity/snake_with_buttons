@@ -1,33 +1,717 @@
-.tile {
-  height: 30px;
-  width: 30px;
-  background-color: rgb(214, 215, 179);
-  border: solid;
-  border-width: 1px;
-  text-align: center;
-  padding: auto;
-  background-size: cover;
+:root {
+  --background: #1d1d1d;
+  --text: #f5f1e8;
+  --primary: #74f0ff;
+  --accent-1: #ff652f;
+  --accent-2: #b6f542;
 }
 
-#board {
+@font-face {
+  font-family: "title";
+  src: url("./fonts/title.woff2"), url("./fonts/title.woff");
+}
+
+@font-face {
+  font-family: "main_game";
+  src: url("./fonts/main_game.woff2"), url("./fonts/main_game.woff");
+}
+
+@font-face {
+  font-family: "main_site";
+  src: url("./fonts/main_site.woff2"), url("./fonts/main_site.woff");
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--text);
+  font-family: "main_site", sans-serif;
+}
+
+#highScoreForm {
+  display: flex;
+  flex-direction: column;
+  width: 85%;
+  max-width: 300px;
+  gap: 0.4rem;
+}
+
+#highScoreForm > br {
+  display: none;
+}
+
+#highScoreForm label {
+  text-align: left;
+  margin-top: 0.5rem;
+}
+
+#highScoreForm input {
+  width: 100%;
+  border: none;
+  border-radius: 4px;
+  background-color: #74f1ff71;
+  color: var(--accent-2);
+  font-family: "main_site";
+  font-size: 1rem;
+  padding: 0.6em 0.8em;
+}
+
+#highScoreForm input::placeholder {
+  color: var(--text);
+  opacity: 0.7;
+}
+
+#highScoreForm input:focus {
+  outline: 2px solid var(--primary);
+}
+
+.infoButton {
+  background: none;
+  border: none;
+  color: var(--primary);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+#highScoreForm button:not(.infoButton) {
+  background-color: var(--accent-2);
+  color: var(--background);
+  font-family: "main_site";
+  font-size: 1rem;
+  border: none;
+  border-radius: 5px;
+  padding: 0.75em 1em;
+  margin-top: 1rem;
+  cursor: pointer;
+}
+
+.emailLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+}
+
+#highScoreForm .emailLabel label {
+  margin: 0;
+}
+
+#emailInfo {
+  text-align: left;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  border-left: 2px solid var(--primary);
+  padding-left: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+#emailInfo[hidden] {
+  display: none;
+}
+
+/* Header */
+
+header {
+  display: flex;
+  height: 75px;
+  padding: 0 5%;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4%;
+  border-bottom: solid 0.5px var(--text);
+  position: relative;
+  z-index: 10;
+}
+
+.howToPlay {
+  position: relative;
+}
+
+.howToPlay summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text);
+  cursor: pointer;
+  list-style: none;
+}
+
+.howToPlay summary::-webkit-details-marker {
+  display: none;
+}
+
+.howToPlay summary::after {
+  content: "▾";
+  color: var(--primary);
+}
+
+.howToPlay[open] summary::after {
+  transform: rotate(180deg);
+}
+
+.howToPlay summary:hover,
+.howToPlay[open] summary {
+  color: var(--primary);
+}
+
+.howToPlayCard {
+  position: absolute;
+  top: calc(100% + 1rem);
+  right: 0;
+  width: min(320px, 85vw);
+
+  background-color: var(--background);
+  color: var(--text);
+  border: 1px solid var(--primary);
+  border-radius: 10px;
+  padding: 1.5rem;
+
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.howToPlayCard h3 {
+  color: var(--primary);
+}
+
+.howToPlayCard p {
+  line-height: 1.5;
+}
+
+header a {
+  height: 70%;
+  display: flex;
+  align-items: center;
+}
+
+.headerLink img {
+  height: 100%;
+  display: block;
+}
+
+/* Main */
+
+.wrapper {
+  width: 90%;
+  max-width: 1600px;
   margin: auto;
-  margin-top: 100px;
+  padding-bottom: 3rem;
+}
+
+h1 {
+  font-family: "title";
+  color: var(--primary);
+  text-align: center;
+  font-size: clamp(1.5rem, 3vw, 3rem);
+  margin-bottom: 1.5rem;
+}
+
+/* Main layout */
+
+.gameArea {
   display: grid;
-  grid-template-columns: repeat(20, 1fr);
-  padding: 0;
-  width: 600px;
-  align-self: center;
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 2fr)
+    minmax(0, 1fr);
+  gap: 2rem;
+  align-items: center;
+}
+
+/* Highscore */
+
+#topScore {
+  text-align: left;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+
+#topScore h3 {
+  color: var(--primary);
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+#topScore a {
+  color: var(--primary);
+}
+
+.highScoreTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: clamp(0.7rem, 1vw, 1rem);
+}
+
+.highScoreTable th {
+  text-align: left;
+  border-bottom: 1px solid var(--text);
+  padding: 0.6em 0.4em;
+}
+
+.highScoreTable td {
+  padding: 0.8em 0.4em;
+  border-bottom: 1px solid #444;
+}
+
+.highScoreTable td:first-child {
+  color: var(--accent-1);
+}
+
+.highScoreTable th:last-child,
+.highScoreTable td:last-child {
+  text-align: right;
+}
+
+.highScoreTable td:last-child {
+  color: var(--accent-2);
+  white-space: nowrap;
+}
+
+.highScoreTable a {
+  color: var(--primary);
+}
+
+.externalIcon {
+  height: 0.8em;
+  margin-left: 0.2em;
+}
+
+/* Game area */
+
+.boardArea {
+  width: 100%;
+  max-width: 62vh;
+  min-width: 0;
+  justify-self: center;
+}
+
+/* Game statistics */
+
+.gameStats {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  font-family: "main_game";
+  font-size: clamp(0.7rem, 1vw, 1rem);
+  position: relative;
+  z-index: 1;
+  margin-bottom: -2px;
+}
+
+#score,
+#bestScore {
+  background-color: var(--background);
+  border: 2px solid var(--primary);
+  border-bottom: none;
+  border-radius: 12px 12px 0 0;
+  padding: 0.75em 1em;
+  font-size: 10px;
+}
+
+#score {
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  white-space: nowrap;
+}
+
+#bestScore {
+  text-align: right;
+}
+
+.displayScore {
+  color: var(--accent-1);
+}
+
+/* Game screen */
+
+.boardScreen {
+  position: relative;
+}
+
+/* Game board */
+
+#board {
+  display: grid;
+  grid-template-columns: repeat(20, minmax(0, 1fr));
+  grid-template-rows: repeat(20, minmax(0, 1fr));
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  margin: auto;
+  border: 2px solid var(--primary);
+  border-radius: 0 0 16px 16px;
+  padding: 1rem;
+}
+
+.tile {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  background-color: rgb(214, 215, 179);
+  border: 0.5px solid var(--text);
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.snakeBodySprite {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+
+.tile.coinTile {
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-image: url("./images/coin_4.svg");
+  animation: coinShine 2.3s infinite steps(1);
 }
 
 #snakehead {
-  height: 30px;
-  width: 30px;
-  background-image: url("/snake_with_buttons/sprites/snake_head_idle.svg");
+  width: 100%;
+  height: 100%;
+  background-image: url("./sprites/snake_head_idle.svg");
 }
 
-.gameCard {
-  width: 300px;
-  height: 300px;
-  background-color: aqua;
+/* Start screen */
+
+#startScreen {
+  position: absolute;
+  inset: 2px;
+  background-color: var(--background);
+  border-radius: 0 0 14px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5%;
+}
+
+#startScreen img {
+  width: 65%;
+  max-height: 65%;
+  min-height: 0;
+  object-fit: cover;
+  border: 2px solid var(--accent-2);
+  border-radius: 10%;
+}
+
+#startScreen[hidden] {
+  display: none;
+}
+
+/* Start button */
+
+#button {
+  display: block;
+  margin: 0;
+  padding: 0.6em 1.2em;
+  font-family: "main_game";
+  font-size: 1rem;
+  color: var(--background);
+  background-color: var(--accent-2);
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* Controls */
+
+.controlChange {
+  width: 100%;
   text-align: center;
+}
+
+.controlChange h3 {
+  color: var(--primary);
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.keyboard {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.4rem;
+
+  width: 85%;
+  max-width: 220px;
+  margin: auto;
+}
+
+.keyboardKey {
+  aspect-ratio: 1.3 / 1;
+  background-image: url("./images/keybaord_key.svg");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--background);
+  font-family: "main_game", sans-serif;
+  font-size: clamp(0.8rem, 1.7vw, 1.5rem);
+
+  position: relative;
+  min-height: 0;
+  min-width: 0;
+}
+
+.keyboardKey span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  line-height: 1;
+  transform: translate(-4%, -4%);
+}
+
+.keyboard:not(.arrowMode) .keyboardKey span {
+  transform: translate(4%, -7%);
+}
+
+.keyUp {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.keyLeft {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.keyDown {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.keyRight {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+/* Control switcher */
+
+.controlSwitcher {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+
+  margin-top: 1.5rem;
+  font-size: 0.9rem;
+}
+
+#controlSwitch {
+  appearance: none;
+  -webkit-appearance: none;
+
+  position: relative;
+  width: 3rem;
+  height: 1.5rem;
+  flex-shrink: 0;
+
+  background-color: #444;
+  border-radius: 2rem;
+  cursor: pointer;
+}
+
+#controlSwitch::before {
+  content: "";
+  position: absolute;
+  width: 1.1rem;
+  height: 1.1rem;
+  top: 0.2rem;
+  left: 0.2rem;
+
+  background-color: var(--primary);
+  border-radius: 50%;
+  transition: transform 0.2s ease;
+}
+
+#controlSwitch:checked::before {
+  transform: translateX(1.5rem);
+}
+
+#controlSwitch:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+#controlSwitch:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.activeControl {
+  color: var(--primary);
+}
+
+.keyboard.arrowMode .keyboardKey {
+  font-family: sans-serif;
+}
+
+/* Information cards */
+
+.gameCard,
+.infoCard {
+  width: min(90%, 400px);
+  padding: 1.5rem;
+  margin: 1rem auto;
+  color: var(--text);
+  background-color: var(--background);
+  border: 1px solid var(--primary);
+  border-radius: 10px;
+  text-align: center;
+}
+
+.boardScreen > .gameCard {
+  position: absolute;
+  inset: 2px;
+  z-index: 2;
+
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 5%;
+  border: none;
+  border-radius: 0 0 14px 14px;
+  background-color: var(--background);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+
+  gap: 1rem;
+  overflow-y: auto;
+}
+
+.levelClear {
+  font-family: "main_game";
+}
+
+.levelClear h2 {
+  color: var(--accent-2);
+}
+
+.levelClear .animatedCoin {
+  width: 4rem;
+}
+
+.gameActionButton {
+  background-color: var(--accent-2);
+  color: var(--background);
+  font-family: "main_game";
+  font-size: 1rem;
+  border: none;
+  border-radius: 5px;
+  padding: 0.75em 1.2em;
+  cursor: pointer;
+}
+
+.levelBalance {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: 2rem;
+}
+
+.gameOverReason {
+  position: absolute;
+  bottom: 5%;
+  right: 5%;
+
+  background-color: var(--accent-1);
+  color: var(--background);
+
+  font-family: "main_game";
+  font-size: clamp(0.275rem, 0.55vw, 0.495rem);
+  text-align: center;
+
+  padding: 0.8em 1em;
+  max-width: 45%;
+  border-radius: 4px;
+
+  transform: rotate(-8deg);
+  pointer-events: none;
+}
+
+.gameCard:has(#highScoreForm) .gameOverReason {
+  position: static;
+  align-self: flex-end;
+  margin-top: 0.5rem;
+}
+
+/* Coin animation */
+
+.animatedCoin {
+  display: inline-block;
+  width: 1.5em;
+  aspect-ratio: 1 / 1;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-image: url("./images/coin_4.svg");
+  animation: coinShine 2.3s infinite steps(1);
+}
+
+@keyframes coinShine {
+  0% {
+    background-image: url("./images/coin.svg");
+  }
+
+  6% {
+    background-image: url("./images/coin_2.svg");
+  }
+
+  12% {
+    background-image: url("./images/coin.svg");
+  }
+
+  18% {
+    background-image: url("./images/coin_3.svg");
+  }
+
+  24%,
+  100% {
+    background-image: url("./images/coin_4.svg");
+  }
+}
+
+/* Smaller screens */
+
+@media (max-width: 900px) {
+  .gameArea {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .boardArea {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    max-width: 600px;
+    justify-self: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .gameArea {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
